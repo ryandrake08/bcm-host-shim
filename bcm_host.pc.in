@@ -1,0 +1,10 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: bcm_host
+Description: Minimal BCM host shim for Raspberry Pi platform detection
+Version: 1.0.0
+Libs: -L${libdir} -lbcm_host
+Cflags: -I${includedir}

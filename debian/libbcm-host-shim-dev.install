@@ -1,0 +1,5 @@
+usr/include/bcm_host.h
+usr/lib/libbcm_host.so
+usr/lib/pkgconfig/bcm_host.pc
+opt/vc/include/bcm_host.h
+opt/vc/lib/libbcm_host.so

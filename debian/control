@@ -1,0 +1,40 @@
+Source: bcm-host-shim
+Section: libs
+Priority: optional
+Maintainer: Ryan Drake <ryan@existens.org>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.0
+Homepage: https://github.com/ryandrake08/bcm-host-shim
+Vcs-Browser: https://github.com/ryandrake08/bcm-host-shim
+Vcs-Git: https://github.com/ryandrake08/bcm-host-shim.git
+Rules-Requires-Root: no
+
+Package: libbcm-host-shim1
+Architecture: armhf arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Conflicts: libraspberrypi0
+Replaces: libraspberrypi0
+Description: Minimal bcm_host shim for Raspberry Pi - runtime library
+ Provides a subset of bcm_host functions from the now-deprecated
+ libraspberrypi-dev package, implemented using /proc/device-tree and
+ /proc/cpuinfo without requiring the full VideoCore userland stack.
+ .
+ Includes platform detection functions: bcm_host_get_peripheral_address,
+ bcm_host_get_peripheral_size, bcm_host_get_sdram_address,
+ bcm_host_get_model_type, bcm_host_get_processor_id, bcm_host_is_model_pi4,
+ bcm_host_is_fkms_active, bcm_host_is_kms_active.
+ .
+ Does NOT include functions requiring VCHI: bcm_host_init, bcm_host_deinit,
+ graphics_get_display_size. Code using those will fail to link.
+
+Package: libbcm-host-shim-dev
+Section: libdevel
+Architecture: armhf arm64
+Depends: libbcm-host-shim1 (= ${binary:Version}), ${misc:Depends}
+Conflicts: libraspberrypi-dev
+Replaces: libraspberrypi-dev
+Description: Minimal bcm_host shim for Raspberry Pi - development files
+ Development headers and pkg-config files for the bcm_host shim library.
+ .
+ Provides symlinks in /opt/vc/ for compatibility with software expecting
+ the legacy libraspberrypi-dev layout.
